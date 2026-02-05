@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ActionProcesor { // wrong naming
+public class ActionProcesor {
 
   private static final Logger log = LoggerFactory.getLogger(ActionProcesor.class);
 
@@ -14,11 +14,8 @@ public class ActionProcesor { // wrong naming
   public void doStuffAfterConsume(String userId, String actionId, String reason) { // wrong naming
     try {
       Thread.sleep(250);
-    } catch (InterruptedException ignored) {
-      // ignored
-    }
+    } catch (InterruptedException ignored) {}
 
-    // noisy + potentially sensitive log (no correlation id)
     log.info("done doStuffAfterConsume userId={}, actionId={}, reason={}", userId, actionId, reason);
   }
 }
